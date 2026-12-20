@@ -56,7 +56,7 @@ export default function Header({
   const ProfileIcon = activeProfileObj.icon;
 
   return (
-    <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 px-3 py-2.5 sm:px-6">
+    <header className="bg-[#0b111d]/95 backdrop-blur-xl border-b border-white/[0.07] sticky top-0 z-40 px-3 py-2.5 sm:px-6">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         
         {/* Top Branding Row */}
@@ -71,7 +71,7 @@ export default function Header({
                   {t.appTitle}
                 </h1>
                 {isMockMode ? (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                  <span className="hidden sm:inline text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
                     {t.demoBadge}
                   </span>
                 ) : (

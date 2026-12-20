@@ -520,10 +520,10 @@ export default function MapView({
     <div className="relative w-full h-full min-h-[450px]">
       
       {/* Map Container */}
-      <div ref={mapContainerRef} className="w-full h-full absolute inset-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-800" />
+      <div ref={mapContainerRef} className="w-full h-full absolute inset-0 rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,.28)] border border-white/10" />
 
       {/* Floating Legend Overlay */}
-      <div className="absolute bottom-4 left-4 z-20 bg-slate-900 border border-slate-800 p-3 rounded-lg shadow-lg text-xs flex flex-col gap-2 max-w-[210px]">
+      <div className="absolute bottom-4 left-4 z-20 bg-[#101827]/95 backdrop-blur-xl border border-white/10 p-3 rounded-xl shadow-[0_12px_30px_rgba(0,0,0,.28)] text-xs flex flex-col gap-2 max-w-[210px]">
         <div className="font-semibold text-slate-300 text-[11px] uppercase tracking-wide">
           {tm.legendTitle}
         </div>

@@ -35,6 +35,13 @@ export const translations = {
     },
 
     mapScreen: {
+      location: "T. Nagar to Guindy",
+      dashboardTitle: "Check heat risk around you",
+      dashboardSubtitle: "Choose who the advice is for, set a time, then select a colored block to see its heat risk and safety guidance.",
+      getStarted: "Get started",
+      stepProfile: "Choose a profile",
+      stepTime: "Set a time",
+      stepCell: "Tap a block for advice",
       timeLabel: "Time of Day",
       inspectTitle: "Cell Details",
       heatIndex: "Heat Index",
@@ -151,6 +158,13 @@ export const translations = {
     },
 
     mapScreen: {
+      location: "டி. நகர் முதல் கிண்டி வரை",
+      dashboardTitle: "உங்கள் பகுதியின் வெப்ப அபாயத்தை அறியுங்கள்",
+      dashboardSubtitle: "யாருக்கான ஆலோசனை என்பதைத் தேர்ந்தெடுத்து, நேரத்தை அமைத்து, வண்ணக் கட்டத்தைத் தொட்டு அபாயத்தையும் பாதுகாப்பு ஆலோசனையையும் காணுங்கள்.",
+      getStarted: "தொடங்குங்கள்",
+      stepProfile: "சுயவிவரத்தைத் தேர்வு",
+      stepTime: "நேரத்தை அமை",
+      stepCell: "ஆலோசனைக்கு கட்டத்தைத் தொடு",
       timeLabel: "நேரம்",
       inspectTitle: "பகுதி விவரங்கள்",
       heatIndex: "வெப்பக் குறியீடு",
