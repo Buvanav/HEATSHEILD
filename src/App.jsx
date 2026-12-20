@@ -19,12 +19,54 @@ import {
   getSensors 
 } from './api/api';
 import { translations } from './i18n/translations';
-import { AlertCircle, RefreshCw, MapPin, MousePointer2, UserRound } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
+
+const PROFILE_METRICS = {
+  vendor: {
+    title: 'Street Vendor',
+    multiplier: '1.2×',
+    badge: 'bg-amber-950/90 border-amber-600/60 text-amber-300',
+    icon: '🛒',
+    impact: '+20% Heat Stress Multiplier Active across all 100 cells',
+    rule: 'Prolonged radiant asphalt exposure. Take mandatory 20-min shade rest every hour.'
+  },
+  laborer: {
+    title: 'Physical Laborer',
+    multiplier: '1.3×',
+    badge: 'bg-orange-950/90 border-orange-600/60 text-orange-300',
+    icon: '👷',
+    impact: '+30% Heavy Exertion Penalty active across Chennai grid',
+    rule: 'Dangerous metabolic heat buildup. Work stoppage advised during 12 PM - 3 PM.'
+  },
+  elderly: {
+    title: 'Senior Citizen',
+    multiplier: '1.4×',
+    badge: 'bg-rose-950/90 border-rose-600/60 text-rose-300',
+    icon: '❤️',
+    impact: '+40% Clinical Heatstroke Risk (Highest Vulnerability Tier)',
+    rule: 'Critical danger window: 11:30 AM - 3:30 PM. Remain in cool, ventilated indoor shade.'
+  },
+  child: {
+    title: 'Child / Student',
+    multiplier: '1.3×',
+    badge: 'bg-purple-950/90 border-purple-600/60 text-purple-300',
+    icon: '🎒',
+    impact: '+30% Rapid Dehydration & High Solar Sensitivity',
+    rule: 'Limit direct sun play between 12 PM and 4 PM. Frequent electrolyte hydration mandatory.'
+  },
+  office: {
+    title: 'Office Worker',
+    multiplier: '0.8×',
+    badge: 'bg-blue-950/90 border-blue-600/60 text-blue-300',
+    icon: '🏢',
+    impact: '0.8× Indoor Climate-Controlled Baseline Profile',
+    rule: 'Low indoor ambient risk. Commute and lunch transit caution advised.'
+  }
+};
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('map');
   const [lang, setLang] = useState('en');
-  const t = translations[lang] || translations.en;
   const [profile, setProfile] = useState('vendor');
   // Initialize directly to current real-world hour (clamped 6 AM to 8 PM)
   const [hour, setHour] = useState(() => {
@@ -240,7 +282,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-[#070b12] text-slate-100 flex flex-col font-sans ${lang === 'ta' ? 'font-tamil' : ''}`}>
+    <div className={`min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans ${lang === 'ta' ? 'font-tamil' : ''}`}>
       
       {/* Header Navigation */}
       <Header 
@@ -272,53 +314,14 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 relative flex flex-col px-3 py-3 sm:px-5 sm:py-4 max-w-[1600px] mx-auto w-full min-h-0">
+      <main className="flex-1 relative flex flex-col overflow-hidden p-3 sm:p-4 max-w-7xl mx-auto w-full">
         
         {/* TAB 1: HEAT RISK MAP VIEW (Default) */}
         {activeTab === 'map' && (
-          <div className="relative flex-1 w-full min-h-[680px] flex flex-col gap-3">
-            <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-400">
-                  <MapPin className="h-3.5 w-3.5" />
-                  <span>{t.mapScreen.location}</span>
-                </div>
-                <h2 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                  {t.mapScreen.dashboardTitle}
-                </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">
-                  {t.mapScreen.dashboardSubtitle}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 self-start rounded-xl border border-white/[0.08] bg-[#101827] px-3 py-2 text-xs text-slate-300 sm:max-w-[310px] sm:self-auto">
-                <UserRound className="h-4 w-4 flex-shrink-0 text-emerald-400" />
-                <span>{t.profileSubtext[profile]}</span>
-              </div>
-            </section>
-
-            <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)]">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#101827] px-3 py-3 sm:px-4">
-                <MousePointer2 className="hidden h-5 w-5 flex-shrink-0 text-emerald-400 sm:block" />
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  <span className="font-semibold text-white">{t.mapScreen.getStarted}</span>
-                  <span>{t.mapScreen.stepProfile}</span>
-                  <span className="text-slate-600">→</span>
-                  <span>{t.mapScreen.stepTime}</span>
-                  <span className="text-slate-600">→</span>
-                  <span>{t.mapScreen.stepCell}</span>
-                </div>
-              </div>
-              <TimeSlider
-                hour={hour}
-                setHour={setHour}
-                isPlaying={isPlaying}
-                setIsPlaying={setIsPlaying}
-                lang={lang}
-              />
-            </div>
-
+          <div className="relative flex-1 w-full h-[calc(100vh-140px)] min-h-[500px] flex flex-col">
+            
             {/* Map Canvas */}
-            <div className="relative flex-1 min-h-[440px]">
+            <div className="flex-1 w-full relative">
               <MapView 
                 cellsGeoJSON={cellsGeoJSON}
                 onCellClick={handleCellClick}
@@ -330,6 +333,38 @@ export default function App() {
                 hour={hour}
                 onOpenStreetView={(cell) => setStreetViewCell(cell || selectedCell)}
               />
+
+              {/* Floating Active Profile Impact Banner (Top Right) */}
+              <div className="absolute top-4 right-4 z-20 hidden sm:flex items-center gap-2.5 bg-slate-900/95 backdrop-blur-md border border-slate-800 px-3 py-2 rounded-xl shadow-xl max-w-xs">
+                <div className={`p-1.5 rounded-lg border text-sm flex items-center justify-center min-w-[28px] ${PROFILE_METRICS[profile]?.badge || ''}`}>
+                  {PROFILE_METRICS[profile]?.icon || '👤'}
+                </div>
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-white">{PROFILE_METRICS[profile]?.title || 'Persona'}</span>
+                    <span className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded border ${PROFILE_METRICS[profile]?.badge || ''}`}>
+                      {PROFILE_METRICS[profile]?.multiplier || '1.0×'}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-300 font-medium leading-tight mt-0.5">
+                    {PROFILE_METRICS[profile]?.impact || ''}
+                  </span>
+                  <span className="text-[9px] text-slate-400 mt-0.5 leading-snug">
+                    {PROFILE_METRICS[profile]?.rule || ''}
+                  </span>
+                </div>
+              </div>
+
+              {/* Floating Time Slider (Top Left / Overlay) */}
+              <div className="absolute top-4 left-4 z-20 max-w-sm w-full pr-8">
+                <TimeSlider 
+                  hour={hour}
+                  setHour={setHour}
+                  isPlaying={isPlaying}
+                  setIsPlaying={setIsPlaying}
+                  lang={lang}
+                />
+              </div>
 
               {/* Floating Advice Card Drawer (Bottom Right) */}
               {isAdviceOpen && (selectedCell || riskDetails) && (
@@ -354,6 +389,7 @@ export default function App() {
                 </div>
               )}
             </div>
+
           </div>
         )}
 

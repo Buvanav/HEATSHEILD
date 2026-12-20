@@ -44,7 +44,7 @@ export default function TimeSlider({ hour, setHour, isPlaying, setIsPlaying, lan
   const isPeak = hour >= 12 && hour <= 15;
 
   return (
-    <div className="bg-[#101827]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-[0_16px_40px_rgba(0,0,0,.32)] text-slate-100 flex flex-col gap-2.5">
+    <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-lg text-slate-100 flex flex-col gap-2">
       
       {/* Time Header with Real Live Clock */}
       <div className="flex items-center justify-between gap-2">
